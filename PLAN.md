@@ -4,6 +4,31 @@ This plan was written and pushed **before any weekend statistic was computed**. 
 only downloaded the data and run quality checks (`results/data_quality.json`). Anything added
 after this commit that is not described here will be labelled **exploratory** in the README.
 
+### Amendment log (all made BEFORE any real Friday→Monday statistic was computed)
+
+Amendment A (2026-12-20), at the author's request, after the first version was pushed. At this point
+the only real-data statistics that had been computed were the **midweek** carryover curves of
+regime 1, used to calibrate the simulation (§7.4). No real weekend pair had been looked at.
+
+1. **Hypothesis text.** The author asked to replace the hypothesis with new wording, but the text
+   supplied was an unfilled placeholder (`[WRITE YOURS HERE]`). The original hypothesis therefore
+   stands, unchanged (§2).
+2. **Main decision test switched from ΔL to ΔW** (§7.3). A simulation calibrated on midweek data
+   only (§7.4) confirmed that the ΔL test has about 20% power for a fall from 3 to 1.5 days. The
+   threshold for W was fixed from midweek data before any weekend data was seen. L and ΔL are
+   kept as reported estimates.
+3. **Headline framing** (§7.1): for each period, say whether the interval for L excludes 1, 3,
+   both or neither. The ETF change is the hypothesis test layered on top.
+4. **Regime 3 count corrected:** 29 calendar weekends but **26 eligible** after the holiday rule
+   (Juneteenth Fri 2026-06-19, Fri 2026-07-03 and Labor Day Mon 2026-09-07 are excluded). Power
+   numbers use 26.
+5. **Prior work** (§3) rewritten after reading both papers in full (the author allowed arxiv.org and
+   www.mdpi.com). Neither paper does this test.
+6. **October 2023 added as a second rival break date** (A1). It is the sup-Wald break in
+   Ebadollahyvahed & Umeorah.
+7. For consistency with change 2, the Holm-family tests on L-type metrics (second test, S2, S3)
+   use the W-statistic for their p-values. Their L values are reported alongside.
+
 ---
 
 ## 1. Question
@@ -22,7 +47,10 @@ only while US markets are open, it should feel like about 1 day. We estimate tha
 > volatility. That trading stops on Friday and resumes on Monday, so volatility's memory may partly
 > pause in between.
 
-In this project's terms: **L fell from regime 1 to regime 2.** The claim is about the US market
+(Amendment A asked to replace this with new wording, but the supplied text was a blank placeholder,
+so the original stands.)
+
+In this project's terms: **L fell from regime 1 to regime 2**, equivalently **W rose** (§7.3). The claim is about the US market
 *schedule*, not about "institutions": many ETF holders are individuals, and timing alone cannot
 show that ETFs caused any change.
 
@@ -31,23 +59,61 @@ supply, depending on date and denominator, so "about 6%" is a fair approximation
 
 ## 3. Prior work and what this project adds
 
-The full texts of the two recent papers could not be opened from this environment (arxiv.org and
-mdpi.com are blocked by the session's network policy). The summaries below come from their
-abstracts and index pages (arXiv listing, RePEc/IDEAS, search-engine abstracts), and the README
-will say so.
+Both recent papers were read in full (arXiv PDF v1; MDPI full-text HTML).
 
-| Work | What it does | Gap this project fills |
-|---|---|---|
-| Ebadollahyvahed & Umeorah (2026), *Weekend Crypto Volatility and Monday Market Risk*, arXiv 2610.35702 | Range-based variance for BTC, ETH, XRP, the S&P 500, gold and a Treasury ETF, 2017–2026. HAR models plus a common weekend-crypto factor. Weekend crypto variance predicts Monday variance of **stocks, gold and Treasuries**, weakly before 2024 and significantly after. A Friday crypto placebo does not reproduce it. No sign of ETF-flow amplification. | Its target is traditional assets' Monday variance. It does **not** ask how Bitcoin's *own* volatility memory spans the weekend, and it does not estimate a time-scale such as an effective weekend length. |
-| Aldhahi (2026), *Bitcoin on Wall Street Time: Natural Experiments on the Institutionalization of a 24/7 Market*, JRFM 19(9):707 | Hourly Kraken XBT/USD data, 2016–2025. Studies **when in the day** variance happens. Daylight-saving and US-holiday natural experiments: the US-hours share falls on US holidays. PELT change-point dating finds a break in **November 2021**, with no local break at the Dec 2017 CME launch or the 2024 ETF launch. Weekend/weekday volatility ratio falls from ~0.96 (2016) to ~0.6 (2024–25). | It studies the *level and timing* of variance within the day and week, not its *persistence* across the weekend. We use its November 2021 date as a rival break. |
-| French & Roll (1986, JFE); Clark (1973); the trading-time vs calendar-time literature | For stocks, weekend return variance is only ~10% above a single weekday's, so variance accrues mostly in trading time. | For stocks the market is closed, so the effect is mechanical. Bitcoin trades 24/7, so any "market-time" behaviour must come from the rhythm of *other* markets. That makes it a cleaner test of the trading-time idea. |
-| Day-of-week and HAR studies of Bitcoin (e.g., Kinateder & Papavassiliou 2021; HAR papers with weekday dummies) | Bitcoin volatility is lower on weekends, and weekday dummies help HAR forecasts. | They model the weekend's *level*, not how much Friday's information survives to Monday. |
+**Ebadollahyvahed & Umeorah (2026), "Weekend Crypto Volatility and Monday Market Risk", arXiv
+2610.35702v1 (26 Oct 2026).**
+* Data: **daily** Yahoo Finance OHLC for BTC, ETH, XRP, the S&P 500, COMEX gold and IEF, Nov 2017 to
+  Jun 2026. Variance is the Garman–Klass range estimator on **UTC** calendar-day bars.
+* Design: HAR models of **traditional assets'** Monday log variance, augmented with a common weekend
+  crypto factor W_t (the mean over coins of ln(Sat RV + Sun RV)) and a Friday crypto factor F_t.
+* Findings: the weekend factor predicts Monday variance of all three traditional assets after 2024
+  (+27–54% fitted Monday variance per SD; 9/9 pairs significant). Friday crypto variance does not.
+  Sub-period mean coefficient: −0.03, 0.03, 0.14 and 0.35 from pre-COVID to post-ETF. The sup-Wald
+  break is **October 2023**, borderline at 5%, and moves to early Nov 2023 if one week is dropped.
+  ETF-flow interactions show no amplification. The mechanism is left unresolved.
+* Out-of-sample: QLIKE falls 11–22%. One-sided DM p = 0.042–0.066 over 103–104 Mondays.
+* **What it does not do:** it never models crypto's *own* Monday volatility from its own Friday
+  volatility, uses no intraday data, and estimates no persistence time-scale or effective weekend
+  length. Its "Friday vs weekend" contrast is about which crypto window predicts *stocks*. Ours is
+  about how much of crypto's own Friday shock survives to Monday, measured in midweek-day units.
 
-**Has effective weekend length been estimated for Bitcoin?** Searches turned up no paper that
-estimates a Fri→Mon persistence time-scale for Bitcoin. One public hobby repository (not
-peer-reviewed) floats, without testing, the idea that the Monday effect strengthened after ETFs. So
-no twist is needed: the novelty is (i) measuring the weekend's length *in units of midweek
-persistence*, and (ii) testing whether that length moved at the ETF launch, against rival dates.
+**Aldhahi (2026), "Bitcoin on Wall Street Time: Natural Experiments on the Institutionalization of
+a 24/7 Market", J. Risk Financial Manag. 19(9):707 (8 Sep 2026).**
+* Data: **hourly** Kraken XBT/USD, 2016–2025 (87,672 hours), UTC days.
+* Design: the share of daily realized variance falling in 13:00–21:59 UTC, plus a window-free
+  circular "volatility clock". Two natural experiments:
+  - Daylight saving: the intraday peak shifts one hour with the US clock, but only in 2022–2025.
+  - Weekday NYSE holidays: the US-hours share falls 13.9 pp (0.557 → 0.419) in 2022–2025, with no
+    effect before 2019.
+* Dating: PELT finds a single break in **November 2021**. Symmetric ±12-month windows show **no
+  local break** at the Dec 2017 CME launch or the Jan 2024 ETF approval. A placebo simulation
+  shows naive whole-sample before/after contrasts are "significant" for 100% of random dates on a
+  trending series, against 4.7% for symmetric windows.
+* Appendix: the weekend/weekday volatility ratio falls from 0.96 (2016) to 0.60 (2024). Hourly
+  EGARCH persistence falls from 0.995 to 0.964 in 2022–2025.
+* **What it does not do:** it studies the *timing and level* of variance (when in the day, and how
+  big on weekends). It does not study *persistence* across the weekend, does not use Fri→Mon pairs,
+  and estimates no effective weekend length.
+* **Lessons we adopt:** (i) a whole-regime before/after comparison can reflect a trend, so A1/A2
+  (symmetric windows, placebo dates, rolling L) are essential context; (ii) persistence itself may
+  have changed, which would move the midweek fade rate b and hence W (§7.3 caveat).
+
+**Classic trading-time literature.** French & Roll (1986, JFE): for US stocks, variance over a
+weekend is only slightly larger than over one weekday, so variance accrues mainly in trading time.
+Clark (1973) models prices as running on an "information clock". For stocks the market is shut at
+weekends, so the effect is partly mechanical. Bitcoin trades 24/7, so any weekend "pause" must come
+from the rhythm of *other* markets and participants. That makes it a cleaner test.
+
+**Other.** Mourey, Shahrour & Şoiman (2025, FRL 86:108661): weekend crypto *returns* predict Monday
+*stock returns*. Day-of-week studies (Caporale & Plastun 2019; Baur et al. 2019; Kinateder &
+Papavassiliou 2021) and HAR studies with weekday dummies model the *level* of weekend volatility,
+not its carryover.
+
+**Has effective weekend length been estimated for Bitcoin?** Not in any source found, including the
+two papers above read in full. **What this project adds:** a measure of how long the weekend
+"feels" to Bitcoin's own volatility memory, in units of midweek days, plus a test of whether it
+changed at the ETF launch against rival dates (Nov 2021, Oct 2023) and placebos.
 
 ## 4. Data
 
@@ -84,8 +150,19 @@ persistence*, and (ii) testing whether that length moved at the ETF launch, agai
 | 3 | CME crypto futures 24/7 (**exploratory**) | 2026-05-29 → 2026-12-18 | same | 24/7 trading began **Fri 2026-05-29, 17:30 ET**. A ~2-hour weekend maintenance window remains |
 
 A pair of days belongs to the regime of its **first** day. Both of its days must fall in that same
-regime. Regime 3 contains 29 Fri→Mon weekends (the first is May 29→Jun 1). That is too few for a
-confirmatory test, so we report the effect size it could realistically detect (§7.6).
+regime.
+
+Eligible Fri→Mon weekends after the holiday and data rules (counted before any statistic):
+
+| Regime | BTC: calendar / eligible weekends | ETH: calendar / eligible |
+|---|---|---|
+| 1 pre-ETF | 314 / 259 | 342 / 283 |
+| 2 ETF | 124 / 109 | 96 / 85 |
+| 3 CME 24/7 | 29 / **26** | 29 / 26 |
+
+Regime 3 loses Fri Jun 19 (Juneteenth), Fri Jul 3 (Independence Day observed) and Mon Sep 7 (Labor
+Day). With 26 weekends it is too few for a confirmatory test, so we report the effect size it could
+realistically detect (§7.6).
 
 ## 6. Definitions and formulas
 
@@ -151,38 +228,89 @@ fading) or if any needed correlation is $\le 0$.
 
 ## 7. Main test
 
-### 7.1 Estimation
-Compute all $\rho_k$, $a$, $b$ and $L$ separately in regime 1 and regime 2 (BTC). The raw
-carryover numbers ($\rho_k$, $\bar\rho(h)$, $\rho_{\text{Fri→Mon}}$, $b$) are reported next to
-$L$, since $L$ is unreliable when the curve is nearly flat.
+### 7.1 Estimation and headline
+Compute all $\rho_k$, $a$, $b$, $L$ and $W$ separately in each regime (BTC). The raw carryover
+numbers ($\rho_k$, $\bar\rho(h)$, $\rho_{\text{Fri→Mon}}$, $b$) are reported next to $L$,
+since $L$ is unreliable when the curve is nearly flat.
+
+**Headline: how long does a weekend feel in each period?** For each regime, report $L$ with its
+95% interval and say whether the interval **excludes 1** (rules out pure market time), **excludes
+3** (rules out pure clock time), **both**, or **neither**. The ETF change (§7.3) is the hypothesis
+test layered on top.
 
 ### 7.2 Uncertainty: moving-block bootstrap by week
 * Weeks run Monday–Sunday. Each pair is assigned to the week of its first day (Fri→Mon goes to
   Friday's week).
-* Within each regime, draw blocks of **4 consecutive weeks** with replacement until the regime's
-  number of weeks is reached. Recompute every $\rho_k$, $a$, $b$ and $L$. Do this 2,000 times
-  (fixed seed). *Why blocks:* volatility is persistent, so neighbouring weeks are not independent.
-  Resampling whole multi-week blocks keeps that dependence and keeps time order inside each block.
-  Block lengths of 1 and 8 weeks are run as sensitivity checks.
-* Regimes are resampled independently. The **change** $\Delta L=L_2-L_1$ gets its interval
-  from the 2.5th and 97.5th percentiles of $L_2^*-L_1^*$.
+* Within each regime, draw circular blocks of **4 consecutive weeks** with replacement until the
+  regime's number of weeks is reached. Recompute every $\rho_k$, $a$, $b$, $L$ and $W$. Do this
+  2,000 times (fixed seed). *Why blocks:* volatility is persistent, so neighbouring weeks are not
+  independent. Resampling whole multi-week blocks keeps that dependence and keeps time order inside
+  each block. Block lengths of 1 and 8 weeks are run as sensitivity checks.
+* Regimes are resampled independently. A **change** gets its interval from the 2.5th and 97.5th
+  percentiles of the difference of the bootstrap draws.
 * If more than 10% of bootstrap draws in a regime give an undefined $L$, then $L$ is reported as
-  **"not measurable"** for that regime and metric. Otherwise percentiles use the defined draws,
-  and the share of undefined draws is reported. A 95% interval for $b$ is also reported. If it
+  **"not measurable"** for that regime and metric. Otherwise percentiles use the defined draws, and
+  the share of undefined draws is reported. A 95% interval for $b$ is also reported. If it
   includes 0, the curve is flagged as "nearly flat".
 
-### 7.3 Decision rule (what would prove the hypothesis wrong)
-Using the 95% interval for $\Delta L=L_{\text{ETF}}-L_{\text{pre}}$ (BTC):
+### 7.3 Main decision test: the weekend excess carryover W (Amendment A)
+
+$$W=\operatorname{atanh}\rho_{\text{Fri→Mon}}-\tfrac12\big(\operatorname{atanh}\rho_{\text{Mon→Thu}}+\operatorname{atanh}\rho_{\text{Tue→Fri}}\big).$$
+
+Both Fri→Mon and the two comparison pairs span exactly 3 calendar days. Under clock time,
+$W\approx0$. A shorter-feeling weekend gives $W>0$, because Friday's shock survives better than a
+3-day midweek shock. W needs no curve fit and no division by the fade rate, so it is always defined.
+**The hypothesis predicts $\Delta W=W_{\text{ETF}}-W_{\text{pre}}>0$.**
+
+**Smallest meaningful change, fixed from midweek data before any weekend data was seen.** On the
+regime-1 midweek curve $\ln\bar\rho(h)=a+bh$, a fall in L from 3 to 2.5 days raises the expected W
+by $\delta=\operatorname{atanh}(e^{a+2.5b})-\operatorname{atanh}(e^{a+3b})$.
+* **BTC:** midweek $\bar\rho(1,2,3)=0.611, 0.474, 0.404$, giving $a=-0.3008$, $b=-0.2068$ and
+  **$\delta_{BTC}=0.0527$**.
+* **ETH:** $\bar\rho=0.614, 0.480, 0.443$, giving $a=-0.3530$, $b=-0.1629$ and
+  **$\delta_{ETH}=0.0458$**.
+
+**Decision rule** (95% block-bootstrap interval for $\Delta W$):
 
 | Outcome | Condition |
 |---|---|
-| **Supported** | Upper bound < 0 (L fell). If the whole interval lies in (−0.5, 0), it is reported as "a fall, but smaller than half a day" |
-| **Wrong (hypothesis rejected)** | Lower bound > −0.5: the data rule out a fall of half a day or more. This includes any case where L rose |
-| **Inconclusive** | Anything else: the interval is too wide to tell |
+| **Supported** | Lower bound > 0 (W rose). If the whole interval lies in (0, δ), it is reported as "a rise smaller than the 3→2.5-day equivalent" |
+| **Wrong (hypothesis rejected)** | Upper bound < δ: the data rule out a rise as large as an L fall from 3 to 2.5 days. This includes any case where W fell |
+| **Inconclusive** | Anything else: the interval is too wide to tell. **Inconclusive does not mean "no effect"**; it means this sample cannot tell |
 
-*Why −0.5:* the full distance between clock time (3) and market time (1) is 2 days. A fall of under
-half a day (a quarter of that distance) is too small to count as weekends "becoming shorter" in
-any meaningful sense. A one-sided bootstrap p-value for $\Delta L<0$ is also reported.
+**Caveat: interpret W and the fade rate together.** W compares Fri→Mon with 3-day midweek pairs, so
+W also moves if the midweek curve changes shape. For example, if midweek fading slows, 3-day
+midweek carryover rises and W falls even when the weekend is unchanged in day units. Aldhahi
+reports falling hourly persistence after 2021. We therefore always report $b$ (with interval) and
+$L$ (which rescales by $b$) next to $W$, and read a change in W as a weekend change only if $L$
+moves the same way.
+
+**ΔL kept as a reported estimate.** $\Delta L=L_{\text{ETF}}-L_{\text{pre}}$ is reported with its
+interval and the original rule (supported if upper < 0; wrong if lower > −0.5), but it is no longer
+the decision test.
+
+### 7.3b Power (simulation calibrated on midweek data only; run before any weekend statistic)
+200 simulated histories on BTC's real calendar (real holidays and dropped days); 500 bootstrap draws
+each. True L = 3 before 2024-01-11 and $L_{\text{post}}$ after:
+
+| True $L_{\text{post}}$ | P(ΔW test says Supported) | P(ΔL test says Supported) | P(ΔW says Wrong) | mean $\hat L_{\text{pre}}$ (sd) | mean $\hat L_{\text{post}}$ (sd) | 95% CI coverage of true L, pre / post |
+|---|---|---|---|---|---|---|
+| 3.0 (no change) | 5.0% | 5.5% | 7.0% | 2.97 (0.69) | 3.15 (1.44) | 94.5% / 89.5% |
+| 2.5 | 7.0% | 6.0% | 5.5% | 3.04 (0.71) | 2.80 (1.19) | 92.0% / 91.5% |
+| 2.0 | 8.0% | 9.0% | 2.0% | 3.02 (0.81) | 2.42 (1.05) | 94.0% / 94.0% |
+| 1.5 | **20.5%** | **20.5%** | 0.5% | 3.07 (0.78) | 1.92 (0.85) | 92.0% / 93.5% |
+| 1.0 (full market time) | 54% | 58% | 0% | 3.04 (0.68) | 1.08 (0.66) | 95.0% / 93.0% |
+
+Reading the table:
+* The outside estimate of ~20% power for a fall from 3 to 1.5 is **confirmed**.
+* W is **not** more powerful than L here. It is preferred as the decision statistic because it is
+  always defined (no division by a near-zero fade rate), not for extra power.
+* False-positive rate with no change: about 5%, as intended.
+* **The design almost never reaches "wrong"**: even when nothing changed, only 7% of histories rule
+  out a 3→2.5 fall. An "inconclusive" result is therefore the expected outcome unless the true
+  change is close to the full clock-to-market shift.
+* $\hat L$ is roughly unbiased at 1 and 3 but skewed upward at intermediate values (mean 1.92 when
+  the truth is 1.5).
 
 ### 7.4 Simulation check (run before the estimator touches real weekend pairs)
 Simulate daily log-RV as **slow component + fast component + measurement noise**:
@@ -198,29 +326,41 @@ spread and the 95%-interval coverage of $\hat L$ (200 replications). Also report
 "Supported" when $L$ falls from 3 to 2 and from 3 to 1.5. If the estimator is badly biased in
 simulation, that is reported, and the decision rule above still applies unchanged.
 
+*Calibration result (Amendment A, midweek only).* For BTC the fitted model has fast-component
+persistence $\phi_F=0.51$ per day, and variance shares slow 0.84 / fast 0.13 / noise 0.03 (shares of
+log-RV variance). It reproduces the midweek $\bar\rho$ = 0.608, 0.473, 0.402 against the real
+0.611, 0.474, 0.404. Results are in `results/power.json` and the table in §7.3b.
+
 ### 7.5 ETH replication
 Repeat 7.1–7.3 on ETHUSDT with ETH's own ETF date (2024-07-23). Caveat: ETH's "pre" period
 includes Jan–Jul 2024, when BTC ETFs were already trading.
 
-### 7.6 Regime 3 (exploratory)
-Report $L_3$, its interval, and $\Delta L$ from regime 2. The **minimum detectable effect** is
-$2.8\times\mathrm{SD}(\hat L_3-\hat L_2)$ (80% power, 5% two-sided), with the SD taken from the
-bootstrap and cross-checked in simulation.
+### 7.6 Regime 3 (exploratory, 26 eligible weekends)
+Report $L_3$, $W_3$ and their intervals, plus $\Delta W$ and $\Delta L$ from regime 2. The
+**minimum detectable effect** is $2.8\times\mathrm{SD}(\hat W_3-\hat W_2)$ (80% power, 5%
+two-sided). In the calibrated simulation, SD$(\hat W_3-\hat W_2)\approx0.23$–$0.30$, so **MDE ≈
+0.7 in W units**. That is about **2.8 times the entire clock-to-market move** (expected W rises by
+only ≈0.26 when L goes from 3 to 1). In simulation, $\hat L_3$ is undefined in 9–16% of bootstrap
+draws and has an SD of several days, so it will often be "not measurable". Regime 3 can therefore
+detect no plausible change. It is reported as description only. The real-data bootstrap SD will
+also be reported.
 
 ## 8. Second test: *when* the shock happened (US hours vs other hours)
 
 Split each weekday's RV into **US-hours** (09:30–16:00 ET, 78 bars) and **other hours** (the
 remaining 210 bars). For each component $c$, the surprise is
 $u^c_s=\ln RV^c_s-\ell^c_s$, where $\ell^c$ is that component's own 28-day level. The outcome is
-total $v_t$ as before. Estimate $L_{US}$ and $L_{other}$ in each regime, each from its own midweek
-curve. *Does US-hours volatility carry across weekends better, relative to midweek?* That shows up
-as $D=L_{US}-L_{other}<0$. Report $D$ per regime and $\Delta D$ (regime 2 − regime 1), with
-bootstrap intervals.
+total $v_t$ as before. Estimate $W_{US}$, $W_{other}$, $L_{US}$ and $L_{other}$ in each regime, each
+relative to its own midweek pairs. *Does US-hours volatility carry across weekends better, relative
+to midweek?* That shows up as $D_W=W_{US}-W_{other}>0$ (equivalently $L_{US}<L_{other}$). Report
+$D_W$ per regime and $\Delta D_W$ (regime 2 − regime 1), with bootstrap intervals. Under
+Amendment A, the Holm-family p-value uses $\Delta D_W$, and the L versions are reported alongside.
 
 ## 9. Supporting tests (secondary; Holm-adjusted)
 
-All are run once as specified. Bootstrap p-values are two-sided. **Holm's correction** is applied
-across this family: the second test's $\Delta D$, S1, S2, S3 (two metrics), S4 (two regimes) and the
+All are run once as specified. Bootstrap p-values are two-sided. For the metric-based tests (S2, S3)
+the tested statistic is $\Delta W$ for that metric, and $L$ is reported alongside (Amendment A). **Holm's correction** is applied
+across this family: the second test's $\Delta D_W$, S1, S2, S3 (two metrics), S4 (two regimes) and the
 ETH replication. If a metric does not fade steadily midweek (undefined in more than 10% of draws, or
 $\bar\rho(1)>\bar\rho(2)>\bar\rho(3)$ fails at the point estimate), the README says weekend length
 **cannot be measured** for it instead of forcing a number.
@@ -252,7 +392,7 @@ $\bar\rho(1)>\bar\rho(2)>\bar\rho(3)$ fails at the point estimate), the README s
 
 | # | Alternative | Check |
 |---|---|---|
-| A1 | The break is Nov 2021 (Aldhahi), or any date would "work" | Symmetric 104-week windows on each side of a candidate date $D$: $\Delta L(D)$ for $D$ = ETF launch, Nov 1 2021, and **placebo dates** on the first day of each quarter from 2020-01-01 to 2022-01-01 (9 dates, all with post-windows ending before the ETF launch). Report where the ETF's $\Delta L$ ranks among them |
+| A1 | The break is Nov 2021 (Aldhahi), or any date would "work" | Symmetric 104-week windows on each side of a candidate date $D$: $\Delta W(D)$ and $\Delta L(D)$ for $D$ = ETF launch, Nov 1 2021 (Aldhahi's break), **Oct 1 2023** (Ebadollahyvahed & Umeorah's break; added in Amendment A), and **placebo dates** on the first day of each quarter from 2020-01-01 to 2022-01-01 (9 dates, all with post-windows ending before the ETF launch). Report where the ETF's $\Delta W$ ranks among them |
 | A2 | Gradual trend rather than a break | Rolling 104-week $\hat L$, stepped every 13 weeks, plotted. Also split regime 1 into 2018–2020 and 2021–Jan 2024: if L was already falling before ETFs, the break is not ETF-specific |
 | A3 | Falling weekend volume makes Sunday/Monday noisier | Noise proxy $RV^{5m}_d/RV^{30m}_d$ and volume share, by weekday and regime |
 | A4 | Change in overall volatility level, or a few extreme days | Level: built into $\ell$. Extremes: Spearman instead of Pearson correlations, and dropping weeks that contain a top-1% $|u|$ day |
@@ -276,15 +416,16 @@ $\bar\rho(1)>\bar\rho(2)>\bar\rho(3)$ fails at the point estimate), the README s
 | Long weekends excluded | A different treatment, and too few to study |
 | 4-week blocks | Volatility dependence fades over weeks. 1 and 8 weeks are tested |
 | Regimes start on the first trading day | Anticipation before Jan 2024 is addressed in A5 |
-| A fall smaller than 0.5 days is not meaningful | A quarter of the 1-to-3 clock-vs-market range |
+| A fall smaller than 0.5 days is not meaningful | A quarter of the 1-to-3 clock-vs-market range. Translated to W as δ from midweek data only |
+| W as the decision statistic | Always defined, needs no curve fit. Same power as ΔL in simulation. Its weakness (sensitivity to the midweek fade rate) is handled by reporting b and L next to it |
 
-## 12. Decisions taken by default (the author may override before Phase 2)
+## 12. Decisions taken by default (confirmed by the author's "Go", with Amendment A applied)
 
 1. NY-midnight days as primary, UTC as robustness.
 2. Local 28-day level as primary, no-level as robustness.
 3. The full regime 1 (2018–Jan 2024) as the "before" sample. Matched 2-year windows appear in A1.
 4. Long weekends excluded.
-5. 95% intervals and a smallest meaningful change of 0.5 days.
+5. 95% intervals. Smallest meaningful change: L falling 3→2.5, i.e. δ_W (Amendment A).
 6. Block bootstrap with 4-week blocks and 2,000 draws.
 7. HAR comparison as in S4.
 

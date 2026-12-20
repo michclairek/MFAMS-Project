@@ -1,0 +1,222 @@
+{
+  "note": "Calibrated on pre-ETF MIDWEEK pairs only; no real Fri->Mon statistic is used.",
+  "BTC": {
+    "midweek_pre": {
+      "rhobar": [
+        0.6113718285458175,
+        0.4744373028656735,
+        0.40425233882945677
+      ],
+      "a": -0.30079786767675326,
+      "b": -0.2068330236958413
+    },
+    "sim_params": {
+      "phi_f": 0.5100000000000001,
+      "s_share": 0.84,
+      "f_share": 0.12999999999999998,
+      "e_share": 0.030000000000000054,
+      "fit": [
+        0.6083889313810543,
+        0.472692987850032,
+        0.4022139599738956
+      ],
+      "target": [
+        0.6113718285458175,
+        0.4744373028656735,
+        0.40425233882945677
+      ],
+      "sse": 1.609529872814354e-05
+    },
+    "delta_W_equiv_3_to_2.5": 0.052652996493197435,
+    "eligible": {
+      "pre": {
+        "calendar_weekends": 314,
+        "eligible_fri_mon": 259,
+        "midweek_pairs": 2504
+      },
+      "etf": {
+        "calendar_weekends": 124,
+        "eligible_fri_mon": 109,
+        "midweek_pairs": 1006
+      },
+      "cme247": {
+        "calendar_weekends": 29,
+        "eligible_fri_mon": 26,
+        "midweek_pairs": 246
+      }
+    },
+    "power": {
+      "L_post=3.0": {
+        "power_L_supported": 0.055,
+        "power_W_supported": 0.05,
+        "rate_L_wrong": 0.07,
+        "rate_W_wrong": 0.07,
+        "mean_L_pre": 2.9747097453536617,
+        "sd_L_pre": 0.6932295990552014,
+        "mean_L_post": 3.1477260523141384,
+        "sd_L_post": 1.4404413118975699,
+        "median_L_post": 3.036431114763328,
+        "coverage_L_pre": 0.945,
+        "coverage_L_post": 0.895,
+        "mean_W_pre": 0.004618396596069498,
+        "mean_W_post": 0.0065454464623051845,
+        "sd_dW": 0.13895967582731433,
+        "sd_dL": 1.615727953341689,
+        "mean_undef_pre": 0.0,
+        "mean_undef_post": 0.0033900000000000002,
+        "regime3_mean_L": 5.22661818015005,
+        "regime3_sd_L": 11.54599995121526,
+        "regime3_mean_undef": 0.15437,
+        "regime3_sd_dW_vs_etf": 0.2563531683886095,
+        "regime3_sd_dL_vs_etf": 124.44206457685868,
+        "regime3_sd_dW_vs_etf_across_reps": 0.2798752095036216
+      },
+      "L_post=2.5": {
+        "power_L_supported": 0.06,
+        "power_W_supported": 0.07,
+        "rate_L_wrong": 0.045,
+        "rate_W_wrong": 0.055,
+        "mean_L_pre": 3.0353701666905213,
+        "sd_L_pre": 0.7128826545371394,
+        "mean_L_post": 2.8024550463640763,
+        "sd_L_post": 1.1852029157705506,
+        "median_L_post": 2.600613144570918,
+        "coverage_L_pre": 0.92,
+        "coverage_L_post": 0.915,
+        "mean_W_pre": -0.0027357692374459035,
+        "mean_W_post": 0.03591144635609265,
+        "sd_dW": 0.1399458349169758,
+        "sd_dL": 1.4202153453153463,
+        "mean_undef_pre": 0.0,
+        "mean_undef_post": 0.00205,
+        "regime3_mean_L": 3.8991231742478862,
+        "regime3_sd_L": 5.908282007452722,
+        "regime3_mean_undef": 0.16133000000000003,
+        "regime3_sd_dW_vs_etf": 0.2470565948986362,
+        "regime3_sd_dL_vs_etf": 119.8217698949071,
+        "regime3_sd_dW_vs_etf_across_reps": 0.296250775391399
+      },
+      "L_post=2.0": {
+        "power_L_supported": 0.09,
+        "power_W_supported": 0.08,
+        "rate_L_wrong": 0.01,
+        "rate_W_wrong": 0.02,
+        "mean_L_pre": 3.0198132498403627,
+        "sd_L_pre": 0.8134195031965917,
+        "mean_L_post": 2.4191083766862382,
+        "sd_L_post": 1.0458152805158873,
+        "median_L_post": 2.1538684470143385,
+        "coverage_L_pre": 0.94,
+        "coverage_L_post": 0.94,
+        "mean_W_pre": 0.0022072402443149976,
+        "mean_W_post": 0.08289352103118056,
+        "sd_dW": 0.13521841007621402,
+        "sd_dL": 1.2918188777290476,
+        "mean_undef_pre": 2e-05,
+        "mean_undef_post": 0.0021000000000000003,
+        "regime3_mean_L": 3.718247544668983,
+        "regime3_sd_L": 9.666841779831035,
+        "regime3_mean_undef": 0.16069000000000003,
+        "regime3_sd_dW_vs_etf": 0.2586696990840214,
+        "regime3_sd_dL_vs_etf": 54.46068601390321,
+        "regime3_sd_dW_vs_etf_across_reps": 0.25580155140219846
+      },
+      "L_post=1.5": {
+        "power_L_supported": 0.205,
+        "power_W_supported": 0.205,
+        "rate_L_wrong": 0.005,
+        "rate_W_wrong": 0.005,
+        "mean_L_pre": 3.071720629150036,
+        "sd_L_pre": 0.7820548763247265,
+        "mean_L_post": 1.9206809873383042,
+        "sd_L_post": 0.8544522844567759,
+        "median_L_post": 1.802459738748211,
+        "coverage_L_pre": 0.92,
+        "coverage_L_post": 0.935,
+        "mean_W_pre": -0.005185098254135685,
+        "mean_W_post": 0.13505363706298096,
+        "sd_dW": 0.12974318817797673,
+        "sd_dL": 1.124807334118266,
+        "mean_undef_pre": 0.0,
+        "mean_undef_post": 0.002,
+        "regime3_mean_L": 3.1026970835954715,
+        "regime3_sd_L": 11.577835590216253,
+        "regime3_mean_undef": 0.13437000000000002,
+        "regime3_sd_dW_vs_etf": 0.25986137308253926,
+        "regime3_sd_dL_vs_etf": 43.18202819807429,
+        "regime3_sd_dW_vs_etf_across_reps": 0.2769641531065354
+      },
+      "L_post=1.0": {
+        "power_L_supported": 0.58,
+        "power_W_supported": 0.54,
+        "rate_L_wrong": 0.0,
+        "rate_W_wrong": 0.0,
+        "mean_L_pre": 3.0383142371978504,
+        "sd_L_pre": 0.6764379101129055,
+        "mean_L_post": 1.0817320595554878,
+        "sd_L_post": 0.6576400813103215,
+        "median_L_post": 1.0425063303038176,
+        "coverage_L_pre": 0.95,
+        "coverage_L_post": 0.93,
+        "mean_W_pre": -0.0026690124998145527,
+        "mean_W_post": 0.2581966444260589,
+        "sd_dW": 0.12937369434623525,
+        "sd_dL": 0.9781937791966848,
+        "mean_undef_pre": 0.0,
+        "mean_undef_post": 0.0013900000000000002,
+        "regime3_mean_L": 1.424325974339901,
+        "regime3_sd_L": 1.8102978923161006,
+        "regime3_mean_undef": 0.09054999999999999,
+        "regime3_sd_dW_vs_etf": 0.24788885531593863,
+        "regime3_sd_dL_vs_etf": 33.45211488099948,
+        "regime3_sd_dW_vs_etf_across_reps": 0.23470989228864295
+      }
+    }
+  },
+  "ETH": {
+    "midweek_pre": {
+      "rhobar": [
+        0.6137256675140775,
+        0.47982822752855175,
+        0.4430800554326992
+      ],
+      "a": -0.35304881900711965,
+      "b": -0.16289878348410028
+    },
+    "sim_params": {
+      "phi_f": 0.45000000000000007,
+      "s_share": 0.88,
+      "f_share": 0.08999999999999998,
+      "e_share": 0.030000000000000013,
+      "fit": [
+        0.6040999500139472,
+        0.4900006028421885,
+        0.43534944712818463
+      ],
+      "target": [
+        0.6137256675140775,
+        0.47982822752855175,
+        0.4430800554326992
+      ],
+      "sse": 0.0002558939616716303
+    },
+    "delta_W_equiv_3_to_2.5": 0.04583000261016046,
+    "eligible": {
+      "pre": {
+        "calendar_weekends": 342,
+        "eligible_fri_mon": 283,
+        "midweek_pairs": 2728
+      },
+      "etf": {
+        "calendar_weekends": 96,
+        "eligible_fri_mon": 85,
+        "midweek_pairs": 784
+      },
+      "cme247": {
+        "calendar_weekends": 29,
+        "eligible_fri_mon": 26,
+        "midweek_pairs": 246
+      }
+    }
+  }
+}

@@ -33,3 +33,7 @@ N_BOOT = 2000
 SEED = 20261220
 SMALLEST_FALL = 0.5                # a fall smaller than half a day counts as "no meaningful fall"
 MAX_UNDEFINED_SHARE = 0.10         # if >10% of bootstrap curves do not fade, the metric is "not measurable"
+
+# Amendment A (fixed from pre-ETF MIDWEEK data before any weekend statistic; see PLAN.md 7.3)
+DELTA_W = {"BTC": 0.0527, "ETH": 0.0458}
+RIVAL_BREAK_2 = "2023-10-01"       # sup-Wald break in Ebadollahyvahed & Umeorah (2026)
