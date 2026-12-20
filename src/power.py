@@ -101,6 +101,8 @@ def main():
         mw = midweek_only(asset)
         params = SIM.calibrate(np.array(mw["rhobar"]))
         dw = w_threshold(mw["a"], mw["b"])
+        # the threshold was frozen in config/PLAN before any weekend statistic; make sure it reproduces
+        assert abs(dw - C.DELTA_W[asset]) < 5e-4, (asset, dw, C.DELTA_W[asset])
         report[asset] = {"midweek_pre": mw, "sim_params": params, "delta_W_equiv_3_to_2.5": dw,
                          "eligible": eligible_weekends(asset)}
         print(asset, json.dumps(report[asset]), flush=True)

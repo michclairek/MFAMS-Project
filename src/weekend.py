@@ -19,6 +19,7 @@ MIDWEEK = {1: [(0, 1), (1, 2), (2, 3), (3, 4)],
 WEEKEND = (4, 0)  # Fri -> Mon
 TYPES = [p for h in (1, 2, 3) for p in MIDWEEK[h]] + [WEEKEND]
 DAYNAME = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+WEEK_ORIGIN = pd.Timestamp("2018-01-01")  # a Monday
 
 
 def type_name(k):
@@ -26,11 +27,13 @@ def type_name(k):
 
 
 def local_level(y, window=C.LEVEL_WINDOW, min_obs=20):
+    # min_obs=20 for daily series observed every day; trading-day-only series (US/other hours)
+    # are called with min_obs=12 because 28 calendar days hold only ~19-20 trading days.
     """Mean of y over the `window` calendar days before each day (past only)."""
     return y.shift(1).rolling(window, min_periods=min_obs).mean()
 
 
-def build_pairs(daily, y_src, y_tgt=None, start=None, end=None, use_level=True):
+def build_pairs(daily, y_src, y_tgt=None, start=None, end=None, use_level=True, src_min_obs=20):
     """Return dict type -> DataFrame(s, week, u, v) of eligible pairs with first day in [start, end].
 
     daily: frame with boolean columns valid, trading and a daily DatetimeIndex.
@@ -38,7 +41,7 @@ def build_pairs(daily, y_src, y_tgt=None, start=None, end=None, use_level=True):
     Both days must lie in [start, end] (same regime)."""
     if y_tgt is None:
         y_tgt = y_src
-    lev_s = local_level(y_src) if use_level else pd.Series(0.0, index=y_src.index)
+    lev_s = local_level(y_src, min_obs=src_min_obs) if use_level else pd.Series(0.0, index=y_src.index)
     lev_t = local_level(y_tgt) if use_level else pd.Series(0.0, index=y_tgt.index)
     idx = daily.index
     start = pd.Timestamp(start) if start is not None else idx[0]
@@ -46,7 +49,6 @@ def build_pairs(daily, y_src, y_tgt=None, start=None, end=None, use_level=True):
     ok = daily["valid"] & daily["trading"]
     trading = daily["trading"]
     out = {}
-    week0 = idx[0] - pd.Timedelta(days=idx[0].dayofweek)
     for k in TYPES:
         d0, d1 = k
         gap = (d1 - d0) % 7
@@ -65,22 +67,33 @@ def build_pairs(daily, y_src, y_tgt=None, start=None, end=None, use_level=True):
         v = (y_tgt.reindex(t).values - lev_t.reindex(s).values)
         keep &= np.isfinite(u) & np.isfinite(v)
         s, t = s[keep], t[keep]
-        week = ((s - week0).days // 7).astype(int)
+        week = week_of(s)
         out[k] = pd.DataFrame({"s": s, "t": t, "week": week, "u": u[keep], "v": v[keep]})
     return out
+
+
+def week_of(dates):
+    """Week number (Monday-Sunday weeks) counted from Monday 2018-01-01."""
+    return ((pd.DatetimeIndex(dates) - WEEK_ORIGIN).days // 7).astype(int)
+
+
+def regime_weeks(start, end):
+    return np.arange(week_of([start])[0], week_of([end])[0] + 1)
 
 
 def _week_stats(pairs, weeks):
     """Array [n_types, n_weeks, 6] of per-week sums: n, u, v, uv, uu, vv."""
     w0 = weeks[0]
-    nW = weeks[-1] - w0 + 1
+    nW = len(weeks)
     arr = np.zeros((len(TYPES), nW, 6))
     for i, k in enumerate(TYPES):
         df = pairs[k]
         if len(df) == 0:
             continue
         w = df["week"].values - w0
-        u, v = df["u"].values, df["v"].values
+        m = (w >= 0) & (w < nW)
+        w = w[m]
+        u, v = df["u"].values[m], df["v"].values[m]
         for j, x in enumerate([np.ones_like(u), u, v, u * v, u * u, v * v]):
             np.add.at(arr[i, :, j], w, x)
     return arr
@@ -128,28 +141,38 @@ def block_counts(n_weeks, n_boot, block, rng):
     return counts
 
 
-def estimate(pairs, n_boot=C.N_BOOT, block=C.BLOCK_WEEKS, rng=None, spearman=False):
-    """Point estimates + bootstrap draws for one regime."""
-    if rng is None:
-        rng = np.random.default_rng(C.SEED)
+def estimate(pairs, n_boot=C.N_BOOT, block=C.BLOCK_WEEKS, rng=None, spearman=False,
+             weeks=None, counts=None):
+    """Point estimates + bootstrap draws for one regime.
+    Pass `weeks` and `counts` (from boot_counts) to share the same resampled weeks across metrics."""
     if spearman:
         pairs = {k: df.assign(u=df["u"].rank().values, v=df["v"].rank().values) for k, df in pairs.items()}
-    allw = np.concatenate([df["week"].values for df in pairs.values() if len(df)])
-    weeks = np.arange(allw.min(), allw.max() + 1)
+    if weeks is None:
+        allw = np.concatenate([df["week"].values for df in pairs.values() if len(df)])
+        weeks = np.arange(allw.min(), allw.max() + 1)
     arr = _week_stats(pairs, weeks)
     point_rho = _corr_from_sums(arr.sum(axis=1))
     point = summarize(point_rho)
     point["rho"] = point_rho
     point["n_pairs"] = np.array([len(pairs[k]) for k in TYPES])
-    if n_boot:
-        cnt = block_counts(len(weeks), n_boot, block, rng)
-        S = np.einsum("bw,kwj->bkj", cnt, arr)
+    if counts is None and n_boot:
+        if rng is None:
+            rng = np.random.default_rng(C.SEED)
+        counts = block_counts(len(weeks), n_boot, block, rng)
+    if counts is not None:
+        S = np.einsum("bw,kwj->bkj", counts, arr)
         brho = _corr_from_sums(S)
         boot = summarize(brho)
         boot["rho"] = brho
     else:
         boot = None
     return point, boot
+
+
+def boot_counts(start, end, n_boot=C.N_BOOT, block=C.BLOCK_WEEKS, seed=C.SEED):
+    weeks = regime_weeks(start, end)
+    rng = np.random.default_rng(seed)
+    return weeks, block_counts(len(weeks), n_boot, block, rng)
 
 
 def ci(x, q=(2.5, 97.5)):
