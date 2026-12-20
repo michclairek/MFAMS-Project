@@ -462,6 +462,31 @@ def long_weekend_count(asset="BTC"):
     return out
 
 
+# ----------------------------------------------------------------- exploratory (added after seeing results)
+def exploratory_regime3(asset="BTC"):
+    """EXPLORATORY, added after seeing the regime-3 result, only to check it: is the very high Fri->Mon
+    carryover driven by one weekend, by outliers, or by the late-2026 volatility surge?"""
+    d = get_daily(asset)
+    y = ylog(d, "rv")
+    a, b = regimes(asset)["cme247"]
+    p = W.build_pairs(d, y, start=a, end=b)
+    fm = p[W.WEEKEND]
+    r = float(np.corrcoef(fm.u, fm.v)[0, 1])
+    loo = [float(np.corrcoef(fm.u.drop(i), fm.v.drop(i))[0, 1]) for i in fm.index]
+    monthly = y.loc[a:b].groupby(y.loc[a:b].index.to_period("M")).mean()
+    early = fm[fm["s"] < pd.Timestamp("2026-11-01")]
+    return {"n_weekends": int(len(fm)), "pearson": r,
+            "spearman": float(fm[["u", "v"]].corr("spearman").iloc[0, 1]),
+            "leave_one_out_min": min(loo), "leave_one_out_max": max(loo),
+            "pearson_excluding_nov_dec_2026": float(np.corrcoef(early.u, early.v)[0, 1]),
+            "n_weekends_excluding_nov_dec_2026": int(len(early)),
+            "rho_Mon_Thu": float(np.corrcoef(p[(0, 3)].u, p[(0, 3)].v)[0, 1]),
+            "rho_Tue_Fri": float(np.corrcoef(p[(1, 4)].u, p[(1, 4)].v)[0, 1]),
+            "monthly_mean_log_rv": {str(k): float(v) for k, v in monthly.items()},
+            "pairs": [{"fri": str(s_.date()), "u_fri": float(u_), "v_mon": float(v_)}
+                      for s_, u_, v_ in zip(fm.s, fm.u, fm.v)]}
+
+
 # ----------------------------------------------------------------- run everything
 def main():
     R = {}
@@ -493,6 +518,7 @@ def main():
     R["A2_pre_split_BTC"] = pre_split("BTC")
     R["A3_noise_volume_BTC"] = noise_check("BTC")
     R["long_weekends_excluded_BTC"] = long_weekend_count("BTC")
+    R["EXPLORATORY_regime3_check_BTC"] = exploratory_regime3("BTC")
     fam = {
         "second test: change in D_W (US vs other hours)": R["second_test_BTC"]["change_D_W_pre_to_etf"]["p_two_sided"],
         "S1: change in G (Friday vs Sunday)": R["S1_friday_sunday_BTC"]["change_G_pre_to_etf"]["p_two_sided"],
