@@ -1,0 +1,286 @@
+{
+  "BTCUSDT": {
+    "files": 127,
+    "rows_raw": 950509,
+    "duplicate_rows": 0,
+    "off_grid_rows": 241,
+    "grid_bars": 952128,
+    "absent_bars": 1860,
+    "zero_volume_bars": 68,
+    "first_bar": "2017-12-01 00:00:00+00:00",
+    "last_bar": "2026-12-19 23:55:00+00:00",
+    "bad_price_rows": 0,
+    "unit_summary": {
+      "ms_files": 85,
+      "us_files": 42,
+      "mixed_files": 0,
+      "first_microsecond_file": "BTCUSDT-5m-2025-01.zip"
+    },
+    "ny_days_in_sample": 3274,
+    "ny_days_with_any_missing": 44,
+    "ny_days_dropped_over_threshold": 35,
+    "dropped_days": [
+      "2018-01-03",
+      "2018-02-07",
+      "2018-02-08",
+      "2018-02-09",
+      "2018-02-10",
+      "2018-06-25",
+      "2018-06-26",
+      "2018-06-27",
+      "2018-07-03",
+      "2018-07-04",
+      "2018-10-19",
+      "2018-11-13",
+      "2018-11-14",
+      "2019-03-11",
+      "2019-03-12",
+      "2019-05-15",
+      "2019-06-07",
+      "2019-08-14",
+      "2019-08-15",
+      "2019-11-12",
+      "2019-11-24",
+      "2020-02-19",
+      "2020-03-04",
+      "2020-04-24",
+      "2020-06-27",
+      "2020-06-28",
+      "2020-12-21",
+      "2021-02-10",
+      "2021-03-05",
+      "2021-04-19",
+      "2021-04-25",
+      "2021-08-12",
+      "2021-08-13",
+      "2021-09-29",
+      "2023-03-24"
+    ],
+    "longest_gaps_utc_start_minutes": [
+      [
+        "2018-02-08 00:30:00+00:00",
+        3225
+      ],
+      [
+        "2018-06-26 02:00:00+00:00",
+        600
+      ],
+      [
+        "2019-05-15 03:00:00+00:00",
+        600
+      ],
+      [
+        "2019-08-15 02:00:00+00:00",
+        480
+      ],
+      [
+        "2018-07-04 00:25:00+00:00",
+        455
+      ],
+      [
+        "2018-11-14 02:00:00+00:00",
+        420
+      ],
+      [
+        "2019-03-12 02:00:00+00:00",
+        360
+      ],
+      [
+        "2020-02-19 11:40:00+00:00",
+        350
+      ],
+      [
+        "2020-12-21 13:20:00+00:00",
+        280
+      ],
+      [
+        "2021-04-25 04:05:00+00:00",
+        280
+      ]
+    ],
+    "coinbase_check": {
+      "2019-03": {
+        "common_bars": 8856,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 42.31,
+        "corr_5min_returns": 0.805,
+        "corr_daily_log_rv": 0.941,
+        "mean_rv_ratio_cb_over_bn": 0.76
+      },
+      "2021-11": {
+        "common_bars": 8640,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 6.77,
+        "corr_5min_returns": 0.996,
+        "corr_daily_log_rv": 0.999,
+        "mean_rv_ratio_cb_over_bn": 0.988
+      },
+      "2024-01": {
+        "common_bars": 8928,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 5.35,
+        "corr_5min_returns": 0.996,
+        "corr_daily_log_rv": 1.0,
+        "mean_rv_ratio_cb_over_bn": 1.0
+      },
+      "2025-06": {
+        "common_bars": 8640,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 4.62,
+        "corr_5min_returns": 0.996,
+        "corr_daily_log_rv": 1.0,
+        "mean_rv_ratio_cb_over_bn": 1.004
+      },
+      "2026-10": {
+        "common_bars": 8928,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 11.89,
+        "corr_5min_returns": 0.996,
+        "corr_daily_log_rv": 1.0,
+        "mean_rv_ratio_cb_over_bn": 1.013
+      }
+    }
+  },
+  "ETHUSDT": {
+    "files": 127,
+    "rows_raw": 950509,
+    "duplicate_rows": 0,
+    "off_grid_rows": 241,
+    "grid_bars": 952128,
+    "absent_bars": 1860,
+    "zero_volume_bars": 69,
+    "first_bar": "2017-12-01 00:00:00+00:00",
+    "last_bar": "2026-12-19 23:55:00+00:00",
+    "bad_price_rows": 0,
+    "unit_summary": {
+      "ms_files": 85,
+      "us_files": 42,
+      "mixed_files": 0,
+      "first_microsecond_file": "ETHUSDT-5m-2025-01.zip"
+    },
+    "ny_days_in_sample": 3274,
+    "ny_days_with_any_missing": 44,
+    "ny_days_dropped_over_threshold": 35,
+    "dropped_days": [
+      "2018-01-03",
+      "2018-02-07",
+      "2018-02-08",
+      "2018-02-09",
+      "2018-02-10",
+      "2018-06-25",
+      "2018-06-26",
+      "2018-06-27",
+      "2018-07-03",
+      "2018-07-04",
+      "2018-10-19",
+      "2018-11-13",
+      "2018-11-14",
+      "2019-03-11",
+      "2019-03-12",
+      "2019-05-15",
+      "2019-06-07",
+      "2019-08-14",
+      "2019-08-15",
+      "2019-11-12",
+      "2019-11-24",
+      "2020-02-19",
+      "2020-03-04",
+      "2020-04-24",
+      "2020-06-27",
+      "2020-06-28",
+      "2020-12-21",
+      "2021-02-10",
+      "2021-03-05",
+      "2021-04-19",
+      "2021-04-25",
+      "2021-08-12",
+      "2021-08-13",
+      "2021-09-29",
+      "2023-03-24"
+    ],
+    "longest_gaps_utc_start_minutes": [
+      [
+        "2018-02-08 00:30:00+00:00",
+        3225
+      ],
+      [
+        "2018-06-26 02:00:00+00:00",
+        600
+      ],
+      [
+        "2019-05-15 03:00:00+00:00",
+        600
+      ],
+      [
+        "2019-08-15 02:00:00+00:00",
+        480
+      ],
+      [
+        "2018-07-04 00:25:00+00:00",
+        455
+      ],
+      [
+        "2018-11-14 02:00:00+00:00",
+        420
+      ],
+      [
+        "2019-03-12 02:00:00+00:00",
+        360
+      ],
+      [
+        "2020-02-19 11:40:00+00:00",
+        350
+      ],
+      [
+        "2020-12-21 13:20:00+00:00",
+        280
+      ],
+      [
+        "2021-04-25 04:05:00+00:00",
+        280
+      ]
+    ],
+    "coinbase_check": {
+      "2019-03": {
+        "common_bars": 8856,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 40.47,
+        "corr_5min_returns": 0.88,
+        "corr_daily_log_rv": 0.987,
+        "mean_rv_ratio_cb_over_bn": 0.999
+      },
+      "2021-11": {
+        "common_bars": 8640,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 7.17,
+        "corr_5min_returns": 0.995,
+        "corr_daily_log_rv": 1.0,
+        "mean_rv_ratio_cb_over_bn": 0.995
+      },
+      "2024-01": {
+        "common_bars": 8928,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 5.44,
+        "corr_5min_returns": 0.996,
+        "corr_daily_log_rv": 0.999,
+        "mean_rv_ratio_cb_over_bn": 0.994
+      },
+      "2025-06": {
+        "common_bars": 8640,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 4.37,
+        "corr_5min_returns": 0.998,
+        "corr_daily_log_rv": 1.0,
+        "mean_rv_ratio_cb_over_bn": 0.998
+      },
+      "2026-10": {
+        "common_bars": 8928,
+        "coinbase_bars_present_share": 1.0,
+        "median_abs_price_gap_bp": 11.79,
+        "corr_5min_returns": 0.997,
+        "corr_daily_log_rv": 1.0,
+        "mean_rv_ratio_cb_over_bn": 0.994
+      }
+    }
+  }
+}
